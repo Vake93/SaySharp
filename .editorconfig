@@ -1,0 +1,37 @@
+root = true
+
+# Code style, enforced in the build (EnforceCodeStyleInBuild in Directory.Build.props; warnings are errors).
+[*.cs]
+# Declare variables with their type, never `var`: `List<string> names = [];`, `Foo foo = new();`.
+csharp_style_var_for_built_in_types = false
+csharp_style_var_when_type_is_apparent = false
+csharp_style_var_elsewhere = false
+dotnet_diagnostic.IDE0007.severity = none     # "use var": the opposite rule
+dotnet_diagnostic.IDE0008.severity = warning  # use an explicit type instead of var
+
+# With the type on the left, construct with target-typed new() and collection expressions.
+csharp_style_implicit_object_creation_when_type_is_apparent = true
+dotnet_diagnostic.IDE0090.severity = warning  # new(...) when the type is apparent
+dotnet_style_prefer_collection_expression = when_types_loosely_match
+dotnet_diagnostic.IDE0028.severity = warning  # collection initializer -> collection expression
+dotnet_diagnostic.IDE0300.severity = warning  # array
+dotnet_diagnostic.IDE0301.severity = warning  # empty array / Array.Empty
+dotnet_diagnostic.IDE0302.severity = warning  # stackalloc
+dotnet_diagnostic.IDE0303.severity = warning  # Create()
+dotnet_diagnostic.IDE0304.severity = warning  # builder
+dotnet_diagnostic.IDE0305.severity = warning  # fluent ToList()/ToArray()
+
+# Every type and member says who can use it, `private` and `internal` too. Not in interfaces, where all is public.
+dotnet_style_require_accessibility_modifiers = for_non_interface_members
+dotnet_diagnostic.IDE0040.severity = warning
+
+# A constructor that only stores its parameters is a primary constructor.
+csharp_style_prefer_primary_constructors = true
+dotnet_diagnostic.IDE0290.severity = warning
+
+# Library code: every await, `await using` and `await foreach` says ConfigureAwait(false), so a caller's
+# synchronization context (a WPF, WinForms or MAUI UI thread) is never captured: no deadlocks when a caller blocks on us.
+[src/**.cs]
+dotnet_diagnostic.CA2007.severity = warning
+dotnet_code_quality.CA2007.exclude_async_void_methods = false
+

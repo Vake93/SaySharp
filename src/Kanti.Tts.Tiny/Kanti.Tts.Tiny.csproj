@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Kanti.Tts</RootNamespace>
+    <Description>The Kanti Tiny voice for Kanti.Tts: English text to speech in managed C#, with a model of 0.2 MB.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Kanti.Tts/Kanti.Tts.csproj" />
+    <EmbeddedResource Include="Data/kanti-tiny.bin" LogicalName="kanti-tiny.bin" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,4 @@
+* text=auto
+# Test data is compared with the C version byte for byte: never convert its line endings.
+tests/**/Data/* text eol=lf
+*.bin binary

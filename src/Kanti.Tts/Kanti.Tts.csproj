@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>English text to speech in managed C#, with no native dependencies: the engine. Add a voice, such as Kanti.Tts.Tiny. 24 kHz mono.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Kanti.Tts.Tests" />
+    <None Include="../../README.md;../../CMUDICT-LICENSE" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

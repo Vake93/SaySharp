@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/Kanti.Cli/Kanti.Cli.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Kanti.Tts/Kanti.Tts.csproj" />
+    <Project Path="src/Kanti.Tts.Tiny/Kanti.Tts.Tiny.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Kanti.Tts.Tests/Kanti.Tts.Tests.csproj" />
+  </Folder>
+</Solution>

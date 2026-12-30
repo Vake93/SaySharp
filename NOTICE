@@ -1,0 +1,12 @@
+Kanti.Tts
+A C# port of Kanti Tiny 1.0.1 (https://github.com/kantiai/kanti-tts), changed from the original: the engine and the text rules
+are rewritten in C#, and texts of any length are spoken in full. This port is not made or endorsed by Kanti AI.
+
+Kanti Tiny
+Copyright 2026 Kanti AI (https://kantiai.com)
+
+The pronunciation dictionary in src/Kanti.Tts/Text/Tables.g.cs is made from the CMU Pronouncing Dictionary,
+Copyright (C) 1993-2015 Carnegie Mellon University. Its licence is in CMUDICT-LICENSE and must travel with every copy.
+
+The voice was trained on speech made by Ming-3.0-tts-0.5B (MIT, Copyright (c) 2025 inclusionAI).
+Kokoro 82M (Apache-2.0) was used to time the training clips. No code or weights of either are included.
