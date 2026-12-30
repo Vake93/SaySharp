@@ -1,4 +1,4 @@
-/* Writes what the C version makes of a file of texts, for tests/Kanti.Tts.Tests/Data. In a checkout of kanti-tts:
+/* Writes what the C version makes of a file of texts, for tests/SaySharp.Tests/Data. In a checkout of kanti-tts:
  *   cc -O3 -std=c99 -fsigned-char -ffp-contract=off -Iengine '-DKT_WEIGHTS="kt_weights.h"' reference.c engine/kt.c engine/g2p.c -o reference -lm
  *   reference ids texts.txt > texts.expected.txt
  *   reference pcm sounds.txt 1 1000003 > sounds.expected.txt

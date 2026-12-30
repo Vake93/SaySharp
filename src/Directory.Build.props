@@ -9,9 +9,9 @@
     <Version>1.0.0</Version>
     <Authors>Vishvaka Ranasinghe</Authors>
     <Copyright>Copyright (c) 2026 Vishvaka Ranasinghe. Based on Kanti Tiny, copyright 2026 Kanti AI.</Copyright>
-    <RepositoryUrl>https://github.com/Vake93/kanti-tts-dotnet</RepositoryUrl>
+    <RepositoryUrl>https://github.com/Vake93/SaySharp</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageProjectUrl>https://github.com/Vake93/kanti-tts-dotnet</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/Vake93/SaySharp</PackageProjectUrl>
     <!-- Generated sources go into the symbols, as Source Link can not find them in the repository. -->
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <PackageTags>tts;text-to-speech;speech;audio;voice</PackageTags>

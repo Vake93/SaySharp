@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/SaySharp.Cli/SaySharp.Cli.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/SaySharp/SaySharp.csproj" />
+    <Project Path="src/SaySharp.Tiny/SaySharp.Tiny.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SaySharp.Tests/SaySharp.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,10 +1,10 @@
-# Contributing to Kanti.Tts
+# Contributing to SaySharp
 
 Pull requests are not accepted. You are welcome to:
 
 - open an issue for a bug or an idea. For a wrong pronunciation or a wrong sound, give the exact text and the `Seed`.
-- fork the project and change it as you like, under its [licence](LICENSE). Please give a fork its own name: the name Kanti is not part of
-  the licence.
+- fork the project and change it as you like, under its [licence](LICENSE). Please give a fork its own name: the licence covers neither the
+  name SaySharp nor the name Kanti.
 
 The rest of this page is for work on the code.
 
@@ -14,7 +14,7 @@ You need the .NET 10 SDK.
 
 ```sh
 dotnet test -c Release                                            # a few seconds; without -c Release about half a minute
-dotnet run --project samples/Kanti.Cli -- "Some text." out.wav
+dotnet run --project samples/SaySharp.Cli -- "Some text." out.wav
 dotnet pack -c Release                                            # both packages
 ```
 
@@ -35,9 +35,9 @@ One thing differs on purpose: text longer than the C version can speak, or than 
 
 ## Where things are
 
-`src/Kanti.Tts` is the engine and knows no voice. `src/Kanti.Tts.Tiny` is a voice: a model file and a property that loads it. In the engine:
+`src/SaySharp` is the engine and knows no voice. `src/SaySharp.Tiny` is a voice: a model file and a property that loads it. In the engine:
 
-- `KantiVoice.cs`, `KantiModel.cs`, `WavFile.cs`: the public API.
+- `SpeechVoice.cs`, `SpeechModel.cs`, `WavFile.cs`: the public API.
 - `Text/`: text to phonemes. `SpokenText` cuts long text into pieces, `TextNormalizer` reads it (one file per kind of thing),
   `WordReader` looks a word up in the dictionary, `SpellingRules` reads words that are not there, `Questions` sets how a question ends.
 - `Engine/`: phonemes to samples. `Synthesizer` runs the stages of the network, `SoundMaker` makes the sound, `ModelFile` reads a
@@ -45,7 +45,7 @@ One thing differs on purpose: text longer than the C version can speak, or than 
 
 ## Generated files
 
-`src/Kanti.Tts/Text/Tables.g.cs` and `src/Kanti.Tts.Tiny/Data/kanti-tiny.bin` are made from the headers of kanti-tts. Do not edit them; run
+`src/SaySharp/Text/Tables.g.cs` and `src/SaySharp.Tiny/Data/tiny.bin` are made from the headers of kanti-tts. Do not edit them; run
 
 ```sh
 dotnet run tools/generate-tables.cs -- <kanti-tts folder> .
@@ -55,7 +55,7 @@ dotnet run tools/generate-tables.cs -- <kanti-tts folder> .
 
 A model of the same design as Tiny needs no change in the engine: the sizes of the network are in its file. Only the rows of the encoder and
 of the prosody stack must be a multiple of 16 values long; the engine refuses a file where they are not. Make the file with
-`tools/generate-tables.cs` and copy `src/Kanti.Tts.Tiny` for the package. A model of another design needs code in `Engine/`, and when its file
+`tools/generate-tables.cs` and copy `src/SaySharp.Tiny` for the package. A model of another design needs code in `Engine/`, and when its file
 holds something else, a new format version in `ModelFile.cs`.
 
 ## Packages for nuget.org
@@ -80,8 +80,8 @@ the change is wrong, not the data. How to build the two C programs, `reference` 
 | `Data/sentences.expected.txt` | `kanti --lines sentences.txt` |
 | strings in `PhonemeTests.cs` | `reference ipa FILE` |
 | `SeedThatWrapsToZeroMatches` | `reference pcm FILE 4294967295` |
-| the WAV header in `KantiVoiceTests.cs` | `kanti "Hello." out.wav` |
+| the WAV header in `SpeechVoiceTests.cs` | `kanti "Hello." out.wav` |
 
 To compare more texts than the tests have, put one on each line of a file and run both `kanti --lines FILE` and
-`dotnet run -c Release --project samples/Kanti.Cli -- --lines FILE`: the outputs must be equal. Keep the lines under about 900
+`dotnet run -c Release --project samples/SaySharp.Cli -- --lines FILE`: the outputs must be equal. Keep the lines under about 900
 characters: the C program cuts longer text.

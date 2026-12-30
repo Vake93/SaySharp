@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>SaySharp</RootNamespace>
+    <Description>A small voice for SaySharp: English text to speech in managed C#, with a model of 0.2 MB. The voice of Kanti Tiny; not made or endorsed by Kanti AI.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SaySharp/SaySharp.csproj" />
+    <EmbeddedResource Include="Data/tiny.bin" LogicalName="tiny.bin" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>
