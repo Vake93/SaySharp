@@ -58,6 +58,16 @@ of the prosody stack must be a multiple of 16 values long; the engine refuses a 
 `tools/generate-tables.cs` and copy `src/Kanti.Tts.Tiny` for the package. A model of another design needs code in `Engine/`, and when its file
 holds something else, a new format version in `ModelFile.cs`.
 
+## Packages for nuget.org
+
+The version is in `src/Directory.Build.props`. Build from a clean commit that is on GitHub, as the packages name it:
+
+```sh
+dotnet pack -c Release -p:ContinuousIntegrationBuild=true -o artifacts/packages
+```
+
+The README is also the page of the package on nuget.org, where relative links do not work: give full addresses in it.
+
 ## Test data
 
 Every expected phoneme and sample in `tests/` comes from the C version, never from this library. A test that fails after a change means

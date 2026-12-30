@@ -64,8 +64,9 @@ of it, each part as if it were a text of its own.
 
 Pull requests are not accepted. Bug reports and ideas are welcome as issues, and you are free to fork the project.
 
-For work on a fork, `CONTRIBUTING.md` in the source tells how to build and test, what must stay bit-exact, and where the test data comes from.
+For work on a fork, [CONTRIBUTING.md](https://github.com/Vake93/kanti-tts-dotnet/blob/main/CONTRIBUTING.md) tells how to build and test, what must stay bit-exact, and where the test data comes from.
 
 ## Licence
 
-[Apache-2.0](LICENSE), like the original. Ship [NOTICE](NOTICE) and [CMUDICT-LICENSE](CMUDICT-LICENSE) with your product.
+[Apache-2.0](https://github.com/Vake93/kanti-tts-dotnet/blob/main/LICENSE), like the original. Ship [NOTICE](https://github.com/Vake93/kanti-tts-dotnet/blob/main/NOTICE) and
+[CMUDICT-LICENSE](https://github.com/Vake93/kanti-tts-dotnet/blob/main/CMUDICT-LICENSE) with your product.
