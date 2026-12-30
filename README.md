@@ -35,15 +35,25 @@ voice.Synthesize("Your coffee is ready.", block => player.Write(block));      //
 
 Time to speak 50 sentences, 128 seconds of audio, on one thread. It includes the start of the program.
 
-| | 50 sentences | One sentence |
-|---|---|---|
-| Kanti.Tts, .NET 10 | 1.6 s | 0.15 s |
-| Kanti.Tts, Native AOT | 1.9 s | 0.07 s |
-| C version, `-O3 -mavx2` | 3.7 s | 0.10 s |
-| C version, `-O3` as in its makefile | 6.8 s | 0.18 s |
+| | Ryzen 9 5900HS | Raspberry Pi 5 | Apple M1 |
+|---|---|---|---|
+| Kanti.Tts, .NET 10 | 1.6 s | 3.6 s | 1.5 s |
+| Kanti.Tts, Native AOT | 1.9 s | 3.3 s | 1.6 s |
+| C version, built for the processor | 3.7 s | 7.5 s | not measured |
+| C version, `-O3` as in its makefile | 6.8 s | 10.3 s | not measured |
 
-Measured on an AMD Ryzen 9 5900HS with Linux (WSL) and clang 21; the median of 5 runs. Kanti.Tts uses AVX2 when the processor has it. The C
-version has vector code of its own only for ESP32 chips; on a PC it relies on the compiler.
+The same for one sentence, where the start of the program counts most:
+
+| | Ryzen 9 5900HS | Raspberry Pi 5 | Apple M1 |
+|---|---|---|---|
+| Kanti.Tts, .NET 10 | 0.15 s | 0.27 s | 0.14 s |
+| Kanti.Tts, Native AOT | 0.07 s | 0.11 s | 0.06 s |
+| C version, built for the processor | 0.10 s | 0.20 s | not measured |
+| C version, `-O3` as in its makefile | 0.18 s | 0.27 s | not measured |
+
+The median of 5 runs on the Ryzen (Linux in WSL, clang 21, `-mavx2`) and of 3 on the others (Raspberry Pi: gcc 14, `-mcpu=cortex-a76`).
+Kanti.Tts picks the vector instructions of the processor it runs on. The C version has vector code of its own only for ESP32 chips; elsewhere
+it relies on the compiler.
 
 ## Difference from the C version
 
