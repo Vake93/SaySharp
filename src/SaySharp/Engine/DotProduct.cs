@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -131,16 +131,6 @@ internal static class DotProduct
         sums[j] = Vector128.Sum(last);
     }
 
-    /// <summary>Eight products, added in pairs. Which ones form a pair differs between processors and does not matter.</summary>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private static Vector128<int> MultiplyAndPair(Vector128<short> a, Vector128<short> b)
-    {
-        if (Sse2.IsSupported)
-            return Sse2.MultiplyAddAdjacent(a, b);
-        Vector128<short> products = a * b; // at most 128 * 127: fits
-        return Vector128.WidenLower(products) + Vector128.WidenUpper(products);
-    }
-
     /// <summary>With the 8-bit dot product of ARM64 (Apple silicon, and most ARM servers and phones since 2018).</summary>
     [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     public static void WithDotInstruction(
@@ -183,6 +173,16 @@ internal static class DotProduct
                 );
             sums[j] = Vector128.Sum(a);
         }
+    }
+
+    /// <summary>Eight products, added in pairs. Which ones form a pair differs between processors and does not matter.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static Vector128<int> MultiplyAndPair(Vector128<short> a, Vector128<short> b)
+    {
+        if (Sse2.IsSupported)
+            return Sse2.MultiplyAddAdjacent(a, b);
+        Vector128<short> products = a * b; // at most 128 * 127: fits
+        return Vector128.WidenLower(products) + Vector128.WidenUpper(products);
     }
 
     /// <summary>The loops above read without bounds checks, so the sizes are checked here.</summary>

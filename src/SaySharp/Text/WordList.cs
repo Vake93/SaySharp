@@ -1,21 +1,10 @@
-namespace SaySharp.Text;
+﻿namespace SaySharp.Text;
 
 /// <summary>
 /// Searches lists written as one string: "Kword word Kword ... .", where the capital K marks the words behind it.
 /// </summary>
 internal static class WordList
 {
-    public enum Match
-    {
-        Whole,
-
-        /// <summary>An item may be only the start of the word.</summary>
-        Start,
-
-        /// <summary>An item may be only the end of the word.</summary>
-        End,
-    }
-
     /// <summary>The mark of the word at the start of <paramref name="word"/>, or 0 when the list does not have it.</summary>
     /// <remarks>
     /// The word ends at the first byte that is not a letter, digit or apostrophe, and there must be one in the span. Its
@@ -58,5 +47,16 @@ internal static class WordList
             }
             p += i;
         }
+    }
+
+    public enum Match
+    {
+        Whole,
+
+        /// <summary>An item may be only the start of the word.</summary>
+        Start,
+
+        /// <summary>An item may be only the end of the word.</summary>
+        End,
     }
 }

@@ -1,4 +1,4 @@
-namespace SaySharp.Text;
+﻿namespace SaySharp.Text;
 
 /// <summary>A correction to the spelling rules: the letter, and the sound it has.</summary>
 internal readonly record struct SpellingFix(byte At, byte Sound);
@@ -70,41 +70,6 @@ internal static class SpellingRules
             Phoneme.I,
             Phoneme.Long,
         ];
-
-    private static bool IsIn(int letter, int set) => ((Tables.WxSets[set] >> letter) & 1) != 0;
-
-    private static bool IsVowelSound(int sound) => sound >= Complex || Phoneme.IsVowel(sound);
-
-    private static void Push(Span<byte> output, ref int length, int capacity, int id)
-    {
-        if (length < capacity)
-            output[length++] = (byte)id;
-    }
-
-    /// <summary>The next node of a tree. A jump is the length of the node's "yes" branch in bits.</summary>
-    private static int Node(ref BitReader bits, int vowel, out int jump)
-    {
-        int s = bits.Symbol(BitReader.NodeBook + vowel);
-        jump = 0;
-        if (s != Jump)
-            return s;
-        jump = (int)(bits.Peek() >> 18);
-        bits.Move(14);
-        return bits.Symbol(BitReader.NodeBook + vowel);
-    }
-
-    /// <summary>Where the phonemes of sound c of this letter (1 to 26) start.</summary>
-    private static int UnitAt(int letter, int c)
-    {
-        ReadOnlySpan<byte> units = Tables.WxUnits;
-        int q = Tables.WxUnitAt[letter - 1];
-        while (c > 0 && q < units.Length - 1)
-        {
-            if ((units[q++] & LastOfGroup) != 0)
-                c--;
-        }
-        return q;
-    }
 
     /// <summary>Phonemes of the lower-case letters w[0..length], with corrections sorted from the last letter.</summary>
     public static int Read(
@@ -266,6 +231,41 @@ internal static class SpellingRules
         }
         PlaceSecondStress(w, u, from, n, first);
         return Spell(w, u, from, n, output, capacity);
+    }
+
+    private static bool IsIn(int letter, int set) => ((Tables.WxSets[set] >> letter) & 1) != 0;
+
+    private static bool IsVowelSound(int sound) => sound >= Complex || Phoneme.IsVowel(sound);
+
+    private static void Push(Span<byte> output, ref int length, int capacity, int id)
+    {
+        if (length < capacity)
+            output[length++] = (byte)id;
+    }
+
+    /// <summary>The next node of a tree. A jump is the length of the node's "yes" branch in bits.</summary>
+    private static int Node(ref BitReader bits, int vowel, out int jump)
+    {
+        int s = bits.Symbol(BitReader.NodeBook + vowel);
+        jump = 0;
+        if (s != Jump)
+            return s;
+        jump = (int)(bits.Peek() >> 18);
+        bits.Move(14);
+        return bits.Symbol(BitReader.NodeBook + vowel);
+    }
+
+    /// <summary>Where the phonemes of sound c of this letter (1 to 26) start.</summary>
+    private static int UnitAt(int letter, int c)
+    {
+        ReadOnlySpan<byte> units = Tables.WxUnits;
+        int q = Tables.WxUnitAt[letter - 1];
+        while (c > 0 && q < units.Length - 1)
+        {
+            if ((units[q++] & LastOfGroup) != 0)
+                c--;
+        }
+        return q;
     }
 
     private static void SkipBranch(ref BitReader bits, int vowel, int jump)

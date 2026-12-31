@@ -1,4 +1,4 @@
-using static SaySharp.Text.Letters;
+﻿using static SaySharp.Text.Letters;
 using P = SaySharp.Text.Phoneme;
 
 namespace SaySharp.Text;
@@ -6,15 +6,15 @@ namespace SaySharp.Text;
 /// <summary>Phone and part numbers, big numbers and prices, and what follows a number: ranges, fractions, units.</summary>
 internal ref partial struct TextNormalizer
 {
-    // After a number. "_" = space, "!" = no plural s.
-    private static ReadOnlySpan<byte> Units =>
-        "km=kilometer kg=kilogram g=gram lb=pound lbs=pound oz=ounce ml=milliliter cm=centimeter mm=millimeter m=meter ft=feet! "u8
-        + "mA=milliamp s=second W=watt V=volt kWh=kilowatt_hour min=minute sec=second hr=hour hrs=hour ms=millisecond 2=half 3=third 4=quarter \0"u8;
-
     // Shapes of a phone number: the lengths of its groups, a hex digit each.
     private const int AmericanShape = 0x334,
         AmericanWithOneShape = 0x1334,
         LocalShape = 0x34;
+
+    // After a number. "_" = space, "!" = no plural s.
+    private static ReadOnlySpan<byte> Units =>
+        "km=kilometer kg=kilogram g=gram lb=pound lbs=pound oz=ounce ml=milliliter cm=centimeter mm=millimeter m=meter ft=feet! "u8
+        + "mA=milliamp s=second W=watt V=volt kWh=kilowatt_hour min=minute sec=second hr=hour hrs=hour ms=millisecond 2=half 3=third 4=quarter \0"u8;
 
     /// <summary>
     /// Phone and part numbers, digit by digit with a short pause between the groups: 555-867-5309, (555) 867-5309,

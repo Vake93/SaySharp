@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using SaySharp.Text;
 
 namespace SaySharp.Tests;
@@ -6,24 +6,6 @@ namespace SaySharp.Tests;
 public sealed class SpokenTextTests
 {
     private readonly SpokenText _reader = new();
-
-    /// <summary>The phonemes of all pieces, without edge symbols and spaces.</summary>
-    private (List<byte> Phonemes, int Pieces) ReadPieces(string text)
-    {
-        List<byte> all = [];
-        int pieces = 0;
-        _reader.Read(text, (ids, _) =>
-        {
-            pieces++;
-            Assert.InRange(ids.Length, 3, 256);
-            foreach (byte id in ids)
-            {
-                if (id > Phoneme.Space)
-                    all.Add(id);
-            }
-        });
-        return (all, pieces);
-    }
 
     [Theory]
     [InlineData("Please close the gate behind you. ", 200)] // C stops after 28 of these
@@ -139,5 +121,26 @@ public sealed class SpokenTextTests
             Exception? thrown = Record.Exception(() => ReadPieces(text.ToString()));
             Assert.True(thrown is null, $"{thrown}\n{text}");
         }
+    }
+
+    /// <summary>The phonemes of all pieces, without edge symbols and spaces.</summary>
+    private (List<byte> Phonemes, int Pieces) ReadPieces(string text)
+    {
+        List<byte> all = [];
+        int pieces = 0;
+        _reader.Read(
+            text,
+            (ids, _) =>
+            {
+                pieces++;
+                Assert.InRange(ids.Length, 3, 256);
+                foreach (byte id in ids)
+                {
+                    if (id > Phoneme.Space)
+                        all.Add(id);
+                }
+            }
+        );
+        return (all, pieces);
     }
 }

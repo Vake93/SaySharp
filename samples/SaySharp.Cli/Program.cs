@@ -1,4 +1,4 @@
-// The same command-line program as that of the C version (kanti.c).
+﻿// The same command-line program as that of the C version (kanti.c).
 //   say "Some text." out.wav     write a 24 kHz mono WAV
 //   say --lines FILE             print the reference checks for each line: number, samples, checksum
 using System.Globalization;
@@ -19,15 +19,18 @@ try
         {
             uint sum = 2166136261u;
             int samples = 0;
-            voice.Synthesize(line, block =>
-            {
-                samples += block.Length;
-                foreach (short sample in block)
+            voice.Synthesize(
+                line,
+                block =>
                 {
-                    sum = (sum ^ (byte)sample) * 16777619u;
-                    sum = (sum ^ (byte)(sample >> 8)) * 16777619u;
+                    samples += block.Length;
+                    foreach (short sample in block)
+                    {
+                        sum = (sum ^ (byte)sample) * 16777619u;
+                        sum = (sum ^ (byte)(sample >> 8)) * 16777619u;
+                    }
                 }
-            });
+            );
             Console.Out.Write($"{++number} {samples} {sum}\n");
         }
         return 0;

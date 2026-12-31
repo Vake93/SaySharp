@@ -1,4 +1,4 @@
-using System.Runtime.Intrinsics.Arm;
+﻿using System.Runtime.Intrinsics.Arm;
 using System.Runtime.Intrinsics.X86;
 using SaySharp.Engine;
 
@@ -7,12 +7,6 @@ namespace SaySharp.Tests;
 /// <summary>Every way to compute the matrix products gives the sums of the plain loop.</summary>
 public sealed class DotProductTests
 {
-    private delegate void Kernel(
-        ReadOnlySpan<sbyte> weights,
-        ReadOnlySpan<short> rows,
-        Span<int> sums
-    );
-
     [Fact]
     public void Vector128() => Compare(DotProduct.WithVector128);
 
@@ -71,4 +65,10 @@ public sealed class DotProductTests
             }
         }
     }
+
+    private delegate void Kernel(
+        ReadOnlySpan<sbyte> weights,
+        ReadOnlySpan<short> rows,
+        Span<int> sums
+    );
 }

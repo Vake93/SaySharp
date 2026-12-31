@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using SaySharp.Engine;
 
 namespace SaySharp.Text;
@@ -36,6 +36,27 @@ internal sealed class SpokenText
         TextNormalizer reader = new(padded, _phonemes);
         reader.Read();
         return _phonemes.Ids;
+    }
+
+    /// <summary>The last sentence end, else clause mark, else space, that fits.</summary>
+    private static int FindSplit(ReadOnlySpan<byte> ids, int start, int end)
+    {
+        int sentence = 0,
+            clause = 0,
+            space = 0;
+        for (int i = start + 20; i < end; i++) // no split that leaves a very short piece
+        {
+            if (Phoneme.IsSentenceEnd(ids[i]))
+                sentence = i + 1;
+            if (ids[i] is >= Phoneme.Comma and <= Phoneme.Question)
+                clause = i + 1;
+            if (ids[i] == Phoneme.Space)
+                space = i + 1;
+        }
+        return sentence > 0 ? sentence
+            : clause > 0 ? clause
+            : space > 0 ? space
+            : end;
     }
 
     private int ReadPart(ReadOnlySpan<byte> text, Action<ReadOnlySpan<byte>, uint> speak)
@@ -87,26 +108,5 @@ internal sealed class SpokenText
             while (start < n && ids[start] == Phoneme.Space)
                 start++;
         }
-    }
-
-    /// <summary>The last sentence end, else clause mark, else space, that fits.</summary>
-    private static int FindSplit(ReadOnlySpan<byte> ids, int start, int end)
-    {
-        int sentence = 0,
-            clause = 0,
-            space = 0;
-        for (int i = start + 20; i < end; i++) // no split that leaves a very short piece
-        {
-            if (Phoneme.IsSentenceEnd(ids[i]))
-                sentence = i + 1;
-            if (ids[i] is >= Phoneme.Comma and <= Phoneme.Question)
-                clause = i + 1;
-            if (ids[i] == Phoneme.Space)
-                space = i + 1;
-        }
-        return sentence > 0 ? sentence
-            : clause > 0 ? clause
-            : space > 0 ? space
-            : end;
     }
 }

@@ -1,4 +1,4 @@
-using static SaySharp.Text.Letters;
+﻿using static SaySharp.Text.Letters;
 using P = SaySharp.Text.Phoneme;
 
 namespace SaySharp.Text;
@@ -55,13 +55,13 @@ internal ref partial struct TextNormalizer
         HasCues = 16,
         BiasShift = 5;
 
-    // The endings a word of the table may have, marked: -s, -'s, -ed, -er, -ing, -ly.
-    private static ReadOnlySpan<byte> Endings => "Ss A's Ded Rer Iing Lly."u8;
-
     // At most Window words are looked at. Edge marks stand in front of them and behind them, so that neighbours can be
     // read without a check.
     private const int Window = 48,
         Edge = 4;
+
+    // The endings a word of the table may have, marked: -s, -'s, -ed, -er, -ing, -ly.
+    private static ReadOnlySpan<byte> Endings => "Ss A's Ded Rer Iing Lly."u8;
 
     // Score for "verb": the word before a bare form / an -s form, then the word after a bare form / an -s form.
     private static ReadOnlySpan<sbyte> Scores =>
@@ -159,16 +159,6 @@ internal ref partial struct TextNormalizer
 
     private static int Score(int row, int wordClass) => Scores[(row * 22) + wordClass - 'A'];
 
-    private readonly void SayInContext(ReadOnlySpan<byte> low, int at)
-    {
-        Span<byte> phonemes = stackalloc byte[64];
-        int n = ReadHomograph(low, at, phonemes, WordReader.MaxPhonemes);
-        if (n == 0)
-            Say(low);
-        else
-            SayPhonemes(phonemes[..n]);
-    }
-
     /// <summary>Appends a table symbol: a phoneme, or from 53 up a pair of others.</summary>
     private static int Expand(byte symbol, Span<byte> output, int length, int capacity)
     {
@@ -183,6 +173,42 @@ internal ref partial struct TextNormalizer
             return length;
         length = Expand(Tables.CxPairs[pair], output, length, capacity);
         return Expand(Tables.CxPairs[pair + 1], output, length, capacity);
+    }
+
+    /// <summary>Adds the sound of the ending with this mark in Endings. Returns the new length.</summary>
+    private static int AppendEnding(int ending, Span<byte> output, int n, int capacity)
+    {
+        switch (ending)
+        {
+            case 'S' or 'A':
+                return P.AppendPlural(output, n, capacity);
+            case 'D':
+                return P.AppendPast(output, n, capacity);
+            case 'R':
+                output[n++] = P.Er;
+                break;
+            case 'L':
+                output[n++] = P.L;
+                output[n++] = P.I;
+                break;
+            case 'I':
+                output[n++] = P.Ih;
+                output[n++] = P.Ng;
+                break;
+            default:
+                break;
+        }
+        return n;
+    }
+
+    private readonly void SayInContext(ReadOnlySpan<byte> low, int at)
+    {
+        Span<byte> phonemes = stackalloc byte[64];
+        int n = ReadHomograph(low, at, phonemes, WordReader.MaxPhonemes);
+        if (n == 0)
+            Say(low);
+        else
+            SayPhonemes(phonemes[..n]);
     }
 
     /// <summary>Phonemes of the zero-terminated word when it is in the table, else 0.</summary>
@@ -274,32 +300,6 @@ internal ref partial struct TextNormalizer
             return AppendEnding(ending, output, n, capacity);
         }
         return 0;
-    }
-
-    /// <summary>Adds the sound of the ending with this mark in Endings. Returns the new length.</summary>
-    private static int AppendEnding(int ending, Span<byte> output, int n, int capacity)
-    {
-        switch (ending)
-        {
-            case 'S' or 'A':
-                return P.AppendPlural(output, n, capacity);
-            case 'D':
-                return P.AppendPast(output, n, capacity);
-            case 'R':
-                output[n++] = P.Er;
-                break;
-            case 'L':
-                output[n++] = P.L;
-                output[n++] = P.I;
-                break;
-            case 'I':
-                output[n++] = P.Ih;
-                output[n++] = P.Ng;
-                break;
-            default:
-                break;
-        }
-        return n;
     }
 
     /// <summary>Which sense has the word at <paramref name="at"/>? True = B, mostly the verb.</summary>

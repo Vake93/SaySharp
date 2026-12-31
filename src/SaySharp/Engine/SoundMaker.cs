@@ -1,4 +1,4 @@
-using System.Runtime.CompilerServices;
+﻿using System.Runtime.CompilerServices;
 
 namespace SaySharp.Engine;
 
@@ -102,6 +102,16 @@ internal sealed class SoundMaker(VoiceModel model, LayerRunner layers)
             return;
         Emit(frame + count);
         Emit(frame + count + 1);
+    }
+
+    private static float[] MakeWindow()
+    {
+        float[] window = new float[Window];
+        for (int i = 0; i < Window; i++)
+            window[i] =
+                0.5f
+                - (0.5f * VoiceMath.Sin((uint)((ulong)i * 4294967296ul / Window) + 0x40000000u));
+        return window;
     }
 
     /// <summary>Extends the source rings to sample <paramref name="need"/>, from the centre of one frame to the next at a time.</summary>
@@ -388,15 +398,5 @@ internal sealed class SoundMaker(VoiceModel model, LayerRunner layers)
                 _overlap[i] += y[i] * WindowShape[i] * (1.0f / Fourier.Size);
             Emit(frame + r);
         }
-    }
-
-    private static float[] MakeWindow()
-    {
-        float[] window = new float[Window];
-        for (int i = 0; i < Window; i++)
-            window[i] =
-                0.5f
-                - (0.5f * VoiceMath.Sin((uint)((ulong)i * 4294967296ul / Window) + 0x40000000u));
-        return window;
     }
 }

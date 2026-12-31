@@ -1,7 +1,18 @@
-namespace SaySharp.Tests;
+﻿namespace SaySharp.Tests;
 
 public sealed class SpeechModelTests
 {
+    private static byte[] File
+    {
+        get
+        {
+            using Stream stream = typeof(TinyVoice).Assembly.GetManifestResourceStream("tiny.bin")!;
+            byte[] file = new byte[stream.Length];
+            stream.ReadExactly(file);
+            return file;
+        }
+    }
+
     [Fact]
     public void TheModelIsLoadedOnce() => Assert.Same(TinyVoice.Model, TinyVoice.Model);
 
@@ -33,17 +44,6 @@ public sealed class SpeechModelTests
 
     [Fact]
     public void AnotherKindOfFileIsRefused() => Fail([.. "RIFF, and more"u8]);
-
-    private static byte[] File
-    {
-        get
-        {
-            using Stream stream = typeof(TinyVoice).Assembly.GetManifestResourceStream("tiny.bin")!;
-            byte[] file = new byte[stream.Length];
-            stream.ReadExactly(file);
-            return file;
-        }
-    }
 
     private static InvalidDataException Fail(byte[] file) =>
         Assert.Throws<InvalidDataException>(() => SpeechModel.Load(new MemoryStream(file)));

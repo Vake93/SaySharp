@@ -1,4 +1,4 @@
-using SaySharp.Engine;
+﻿using SaySharp.Engine;
 using SaySharp.Text;
 
 namespace SaySharp;
@@ -69,11 +69,14 @@ public sealed class SpeechVoice
         try
         {
             bool spoken = false;
-            _text.Read(text, (ids, offset) =>
-            {
-                _synthesizer.Speak(ids, unchecked(Seed + offset), onSamples, cancellationToken);
-                spoken = true;
-            });
+            _text.Read(
+                text,
+                (ids, offset) =>
+                {
+                    _synthesizer.Speak(ids, unchecked(Seed + offset), onSamples, cancellationToken);
+                    spoken = true;
+                }
+            );
             if (!spoken)
                 throw new ArgumentException(
                     "The text has nothing that can be spoken.",

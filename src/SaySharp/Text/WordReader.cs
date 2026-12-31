@@ -1,4 +1,4 @@
-using P = SaySharp.Text.Phoneme;
+﻿using P = SaySharp.Text.Phoneme;
 
 namespace SaySharp.Text;
 
@@ -24,21 +24,6 @@ internal static class WordReader
     public const int EndingRoom = 4;
 
     private const int MaxFixes = 12;
-
-    // The regular endings, in the order they are tried.
-    private enum Ending
-    {
-        S,
-        Ed,
-        Ing,
-        Er,
-        Est,
-        Ly,
-        Ness,
-        Ment,
-        Ful,
-        Less,
-    }
 
     /// <summary>
     /// Phonemes of a word in the dictionary, or 0. The words themselves are not stored: a hash names the group (about 32 words)
@@ -394,5 +379,20 @@ internal static class WordReader
                 return sound.Length + n;
         }
         return 0;
+    }
+
+    // The regular endings, in the order they are tried.
+    private enum Ending
+    {
+        S,
+        Ed,
+        Ing,
+        Er,
+        Est,
+        Ly,
+        Ness,
+        Ment,
+        Ful,
+        Less,
     }
 }

@@ -1,12 +1,12 @@
-using System.Runtime.InteropServices;
+﻿using System.Runtime.InteropServices;
 
 namespace SaySharp.Tests;
 
 public sealed class SpeechVoiceTests
 {
-    private static CancellationToken Cancellation => TestContext.Current.CancellationToken;
-
     private readonly SpeechVoice _voice = new(TinyVoice.Model);
+
+    private static CancellationToken Cancellation => TestContext.Current.CancellationToken;
 
     [Theory]
     [InlineData("The cafe is open.", "The café is open.", "The cafe\u0301 is open.")]
@@ -87,8 +87,14 @@ public sealed class SpeechVoiceTests
     {
         const string text = "Two voices share the same weights.";
         short[] expected = _voice.Synthesize(text, Cancellation);
-        Parallel.For(0, 4, _ =>
-            Assert.Equal(expected, new SpeechVoice(TinyVoice.Model).Synthesize(text, Cancellation))
+        Parallel.For(
+            0,
+            4,
+            _ =>
+                Assert.Equal(
+                    expected,
+                    new SpeechVoice(TinyVoice.Model).Synthesize(text, Cancellation)
+                )
         );
     }
 

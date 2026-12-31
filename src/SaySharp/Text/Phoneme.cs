@@ -1,4 +1,4 @@
-namespace SaySharp.Text;
+﻿namespace SaySharp.Text;
 
 /// <summary>The 53 symbols of the voice, in the order the network was trained on.</summary>
 internal static class Phoneme
@@ -83,10 +83,6 @@ internal static class Phoneme
                 or Ah
                 or IhBar;
 
-    private static bool IsSibilant(int id) => id is S or Z or Sh or Zh;
-
-    private static bool IsVoiceless(int id) => id is P or T or K or F or Th or S or Sh;
-
     /// <summary>Adds the sound of a plural or possessive s. Returns the new length.</summary>
     public static int AppendPlural(Span<byte> ids, int length, int capacity)
     {
@@ -128,4 +124,8 @@ internal static class Phoneme
         }
         return length;
     }
+
+    private static bool IsSibilant(int id) => id is S or Z or Sh or Zh;
+
+    private static bool IsVoiceless(int id) => id is P or T or K or F or Th or S or Sh;
 }

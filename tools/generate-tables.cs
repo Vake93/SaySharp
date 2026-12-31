@@ -1,4 +1,4 @@
-// Reads the data headers of the C version and writes the C# tables of the engine and the model file of the voice.
+﻿// Reads the data headers of the C version and writes the C# tables of the engine and the model file of the voice.
 //   dotnet run tools/generate-tables.cs -- <kanti-tts folder> <this repository>
 #:property PublishAot=false
 using System.Globalization;
@@ -85,25 +85,33 @@ using (BinaryWriter file = new(File.Create(model)))
 
     // Place, rows, columns, bits, and whether the probabilities start afresh. 0 bits: the end mark.
     IEnumerable<string[]> segments = Rows("kt_segs").Where(s => s[3] != "0");
-    WriteList(file, [.. segments], s =>
-    {
-        foreach (string v in s[..4])
-            file.Write(Whole(v));
-        file.Write(s[4] == "1");
-    });
+    WriteList(
+        file,
+        [.. segments],
+        s =>
+        {
+            foreach (string v in s[..4])
+                file.Write(Whole(v));
+            file.Write(s[4] == "1");
+        }
+    );
     foreach (string stack in (string[])["kt_enc", "kt_a", "kt_d"])
     {
         WriteList(file, Rows(stack + "_up"), s => WriteLayer(file, s));
         WriteList(file, Rows(stack + "_dn"), s => WriteLayer(file, s));
-        WriteList(file, Rows(stack + "_ps"), s =>
-        {
-            Expect(s, 8, stack);
-            file.Write(Whole(s[0]));
-            foreach (string v in s[1..5])
-                file.Write(Real(v));
-            foreach (string v in s[5..])
-                file.Write(Whole(v));
-        });
+        WriteList(
+            file,
+            Rows(stack + "_ps"),
+            s =>
+            {
+                Expect(s, 8, stack);
+                file.Write(Whole(s[0]));
+                foreach (string v in s[1..5])
+                    file.Write(Real(v));
+                foreach (string v in s[5..])
+                    file.Write(Whole(v));
+            }
+        );
         Match gain = Regex.Match(Body(stack), @"\w+, \w+, \w+, (\d+), ([^,]+), (\d+), 0");
         if (!gain.Success)
             throw new InvalidDataException(stack);
